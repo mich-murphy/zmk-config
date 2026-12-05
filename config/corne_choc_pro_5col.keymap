@@ -6,13 +6,15 @@
  *     24 25 26 27 28           29 30 31 32 33
  *           34 35 36           37 38 39
  *
- * BASE plus NAV/Space, SYM/Tab, and occasional FUN/Enter. No combos,
- * sticky keys or mode macro. Left thumbs select NAV/SYM; right thumbs
- * tap Shift, Backspace, Enter, with Enter also holding FUN. Mirrored
- * home-row Ctrl/Alt/Cmd/Shift; plain on NAV left and SYM right.
- * NAV follows SpaceFN positions; Ctrl/Alt turns arrows into H/J/K/L.
- * SYM has shifted digits, home-row brackets and mirrored symbol pairs.
- * FUN follows the number row and holds Bluetooth, boot, Studio and RGB.
+ * Hold Space for NAV, Enter for SYM, or both for BOTH. No combos,
+ * sticky keys, modifier morphs, macros or F-keys. Left thumbs: Tab,
+ * Esc/Ctrl, Space/NAV. Right thumbs: Enter/SYM, Shift, Backspace.
+ * Home-row Ctrl/Alt/Cmd/Shift is mirrored; the same positions are
+ * plain modifiers on NAV left and SYM right. NAV has desktop keys
+ * at top left and arrows on N/E/I/O, with Home/PgDn/PgUp/End above.
+ * The host maps arrows for direction commands. SYM has digits,
+ * brackets and mirrored symbol pairs. BOTH has shifted digits and
+ * keyboard controls. EXTRA 1 and EXTRA 2 are transparent spares.
  * Legends: -- = no action; v = transparent; [ ] = ignored position; [v] = transparent there.
  */
 
@@ -24,17 +26,11 @@
 #define BASE 0
 #define NAV 1
 #define SYM 2
-#define FUN 3
+#define BOTH 3
 
 #define KEYS_L  0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28
 #define KEYS_R  6 7 8 9 10 11 18 19 20 21 22 23 29 30 31 32 33
 #define THUMBS  34 35 36 37 38 39
-
-&lt {
-    flavor = "balanced";
-    tapping-term-ms = <200>;
-    quick-tap-ms = <175>;
-};
 
 / {
     chosen {
@@ -65,34 +61,14 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
+    };
 
-        nav_left: nav_left {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp LEFT>, <&kp H>;
-            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-        };
-        nav_down: nav_down {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp DOWN>, <&kp J>;
-            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-        };
-        nav_up: nav_up {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp UP>, <&kp K>;
-            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-        };
-        nav_right: nav_right {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp RIGHT>, <&kp L>;
-            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        both {
+            if-layers = <NAV SYM>;
+            then-layer = <BOTH>;
         };
     };
 
@@ -101,58 +77,58 @@
 
         base_layer {
             display-name = "BASE";
-            //     Q          W          F          P          B         [ ]          [ ]         J          L          U          Y          ;
-            //   A/Ctrl     R/Alt      S/Cmd     T/Shift       G         [ ]          [ ]         M       N/Shift     E/Cmd      I/Alt      O/Ctrl
-            //     Z          X          C          D          V                                  K          H          ,          .          /
-            //                          Esc     Space/NAV   Tab/SYM                             Shift    Backspace  Enter/FUN
+            //      Q          W          F          P          B         [ ]        [ ]         J          L          U          Y          ;
+            //    A/Ctrl     R/Alt      S/Cmd     T/Shift       G         [ ]        [ ]         M       N/Shift     E/Cmd      I/Alt      O/Ctrl
+            //      Z          X          C          D          V                                K          H          ,          .          /
+            //                           Tab      Esc/Ctrl  Space/NAV                        Enter/SYM    Shift    Backspace
             bindings = <
-                     &kp Q            &kp W            &kp F            &kp P            &kp B             &none              &none             &kp J            &kp L            &kp U            &kp Y           &kp SEMI
-                  &hml LCTRL A     &hml LALT R      &hml LGUI S      &hml LSHFT T        &kp G             &none              &none             &kp M         &hmr RSHFT N     &hmr RGUI E      &hmr RALT I      &hmr RCTRL O
-                     &kp Z            &kp X            &kp C            &kp D            &kp V                                                &kp K            &kp H          &kp COMMA         &kp DOT          &kp FSLH
-                                                      &kp ESC       &lt NAV SPACE     &lt SYM TAB                                           &kp RSHFT         &kp BSPC       &lt FUN RET
+                      &kp Q            &kp W            &kp F            &kp P            &kp B            &none            &none            &kp J            &kp L            &kp U            &kp Y           &kp SEMI
+                   &hml LCTRL A     &hml LALT R      &hml LGUI S      &hml LSHFT T        &kp G            &none            &none            &kp M         &hmr RSHFT N     &hmr RGUI E      &hmr RALT I      &hmr RCTRL O
+                      &kp Z            &kp X            &kp C            &kp D            &kp V                                              &kp K            &kp H          &kp COMMA         &kp DOT          &kp FSLH
+                                                       &kp TAB       &mt LCTRL ESC    &lt NAV SPACE                                       &lt SYM RET       &kp RSHFT         &kp BSPC
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
 
         nav_layer {
             display-name = "NAV";
-            //     --         --         --         --         --        [ ]          [ ]        Home       PgDn       PgUp       End         --
-            //    Ctrl       Alt        Cmd       Shift        --        [ ]          [ ]       Left/H     Down/J      Up/K     Right/L       --
-            //    Mute       Vol-       Vol+    Play/Pause    Next                             Alt+Left      --         --     Alt+Right      --
-            //                           v          v          v                                  v        Delete       v
+            //    Alt+1      Alt+2      Alt+3      Alt+4      Alt+5       [ ]        [ ]         --        Home       PgDn       PgUp       End
+            //     Ctrl       Alt        Cmd       Shift        --        [ ]        [ ]         --        Left       Down        Up       Right
+            //     Mute       Vol-       Vol+    Play/Pause    Next                              --         --         --         --         --
+            //                            v          v          v                                v          v        Delete
             bindings = <
-                     &none            &none            &none            &none            &none             &none              &none            &kp HOME        &kp PG_DN        &kp PG_UP         &kp END           &none
-                   &kp LCTRL         &kp LALT         &kp LGUI        &kp LSHFT          &none             &none              &none           &nav_left        &nav_down         &nav_up         &nav_right         &none
-                   &kp C_MUTE      &kp C_VOL_DN     &kp C_VOL_UP       &kp C_PP        &kp C_NEXT                                          &kp LA(LEFT)        &none            &none        &kp LA(RIGHT)        &none
-                                                       &trans           &trans           &trans                                               &trans          &kp DEL           &trans
+                    &kp LA(N1)       &kp LA(N2)       &kp LA(N3)       &kp LA(N4)       &kp LA(N5)         &none            &none            &none           &kp HOME        &kp PG_DN        &kp PG_UP         &kp END
+                    &kp LCTRL         &kp LALT         &kp LGUI        &kp LSHFT          &none            &none            &none            &none           &kp LEFT         &kp DOWN          &kp UP         &kp RIGHT
+                    &kp C_MUTE      &kp C_VOL_DN     &kp C_VOL_UP       &kp C_PP        &kp C_NEXT                                           &none            &none            &none            &none            &none
+                                                        &trans           &trans           &trans                                             &trans           &trans          &kp DEL
             >;
         };
 
         sym_layer {
             display-name = "SYM";
-            //     1          2          3          4          5         [ ]          [ ]         6          7          8          9          0
-            //     {          }          (          )          [         [ ]          [ ]         ]        Shift       Cmd        Alt        Ctrl
-            //     `          =          '          -          \                                  |          _          "          +          ~
-            //                           v          v          v                                  v          v          v
+            //      1          2          3          4          5         [ ]        [ ]         6          7          8          9          0
+            //      {          }          (          )          [         [ ]        [ ]         ]        Shift       Cmd        Alt        Ctrl
+            //      `          =          '          -          \                                |          _          "          +          ~
+            //                            v          v          v                                v          v          v
             bindings = <
-                     &kp N1           &kp N2           &kp N3           &kp N4           &kp N5            &none              &none             &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
-                    &kp LBRC         &kp RBRC         &kp LPAR         &kp RPAR         &kp LBKT           &none              &none            &kp RBKT        &kp RSHFT         &kp RGUI         &kp RALT        &kp RCTRL
-                   &kp GRAVE        &kp EQUAL         &kp SQT         &kp MINUS         &kp BSLH                                             &kp PIPE        &kp UNDER         &kp DQT          &kp PLUS        &kp TILDE
-                                                       &trans           &trans           &trans                                               &trans           &trans           &trans
+                      &kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &none            &none            &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
+                     &kp LBRC         &kp RBRC         &kp LPAR         &kp RPAR         &kp LBKT          &none            &none           &kp RBKT        &kp RSHFT         &kp RGUI         &kp RALT        &kp RCTRL
+                    &kp GRAVE        &kp EQUAL         &kp SQT         &kp MINUS         &kp BSLH                                           &kp PIPE        &kp UNDER         &kp DQT          &kp PLUS        &kp TILDE
+                                                        &trans           &trans           &trans                                             &trans           &trans           &trans
             >;
         };
 
-        fun_layer {
-            display-name = "FUN";
-            //     F1         F2         F3         F4         F5        [ ]          [ ]         F6         F7         F8         F9        F10
-            //    F11        F12         --         --         --        [ ]          [ ]         --        BT 0       BT 1       BT 2        --
-            // Boot left    Unlock   RGB toggle     --         --                                 --         --         --      BT clear  Boot right
-            //                           v          v          v                                  v          v          v
+        both_layer {
+            display-name = "BOTH";
+            //      !          @          #          $          %         [ ]        [ ]         ^          &          *          (          )
+            //      --         --         --         --         --        [ ]        [ ]         --         --         --         --         --
+            //  Boot left    Unlock   RGB toggle     --         --                              BT 0       BT 1       BT 2     BT clear  Boot right
+            //                            v          v          v                                v          v          v
             bindings = <
-                     &kp F1           &kp F2           &kp F3           &kp F4           &kp F5            &none              &none             &kp F6           &kp F7           &kp F8           &kp F9          &kp F10
-                    &kp F11          &kp F12           &none            &none            &none             &none              &none             &none         &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2        &none
-                  &bootloader     &studio_unlock  &rgb_ug RGB_TOG       &none            &none                                                &none            &none            &none          &bt BT_CLR      &bootloader
-                                                       &trans           &trans           &trans                                               &trans           &trans           &trans
+                     &kp EXCL          &kp AT          &kp HASH         &kp DLLR        &kp PRCNT          &none            &none          &kp CARET         &kp AMPS        &kp ASTRK         &kp LPAR         &kp RPAR
+                      &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
+                   &bootloader     &studio_unlock  &rgb_ug RGB_TOG       &none            &none                                           &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2      &bt BT_CLR      &bootloader
+                                                        &trans           &trans           &trans                                             &trans           &trans           &trans
             >;
         };
 

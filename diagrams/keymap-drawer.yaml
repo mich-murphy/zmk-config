@@ -47,6 +47,14 @@ parse_config:
     DQT: '"'
     PLUS: '+'
     TILDE: '~'
+    EXCL: '!'
+    AT: '@'
+    HASH: '#'
+    DLLR: '$'
+    PRCNT: '%'
+    CARET: '^'
+    AMPS: '&'
+    ASTRK: '*'
   raw_binding_map:
     '&bootloader': Boot
     '&studio_unlock': Unlock
