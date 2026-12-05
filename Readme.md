@@ -11,6 +11,12 @@ Actions firmware builds.
 - Online keymap editor: [ZMK Keymap Editor](https://nickcoutsos.github.io/keymap-editor/)
 - Runtime editor: [ZMK Studio](https://zmk.studio/)
 
+## This fork
+
+The Corne 5-column target uses a [personal Colemak-DH keymap](config/corne_choc_pro_5col.keymap)
+documented in [keymap-docs/README.md](keymap-docs/README.md). The sections below
+describe Keebart's stock keymaps.
+
 ## Supported keyboards
 
 | Keyboard | Layout | Board targets | Bluetooth name |

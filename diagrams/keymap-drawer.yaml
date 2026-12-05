@@ -1,0 +1,65 @@
+parse_config:
+  zmk_keycode_map:
+    LEFT: ←
+    DOWN: ↓
+    UP: ↑
+    RIGHT: →
+    LCTRL: Ctrl
+    RCTRL: Ctrl
+    LALT: Alt
+    RALT: Alt
+    LGUI: Cmd
+    RGUI: Cmd
+    LSHFT: Shift
+    RSHFT: Shift
+    ESC: Esc
+    SPACE: Space
+    TAB: Tab
+    RET: Enter
+    BSPC: Bksp
+    DEL: Del
+    HOME: Home
+    END: End
+    PG_DN: PgDn
+    PG_UP: PgUp
+    C_MUTE: Mute
+    C_VOL_DN: Vol−
+    C_VOL_UP: Vol+
+    C_PP: Play/Pause
+    C_NEXT: Next
+    SEMI: ';'
+    COMMA: ','
+    DOT: '.'
+    FSLH: '/'
+    LBRC: '{'
+    RBRC: '}'
+    LPAR: '('
+    RPAR: ')'
+    LBKT: '['
+    RBKT: ']'
+    GRAVE: '`'
+    EQUAL: '='
+    SQT: "'"
+    MINUS: '-'
+    BSLH: '\'
+    PIPE: '|'
+    UNDER: '_'
+    DQT: '"'
+    PLUS: '+'
+    TILDE: '~'
+    EXCL: '!'
+    AT: '@'
+    HASH: '#'
+    DLLR: '$'
+    PRCNT: '%'
+    CARET: '^'
+    AMPS: '&'
+    ASTRK: '*'
+  raw_binding_map:
+    '&bootloader': Boot
+    '&studio_unlock': Unlock
+    '&rgb_ug RGB_TOG': RGB Toggle
+    '&bt BT_SEL 0': BT 0
+    '&bt BT_SEL 1': BT 1
+    '&bt BT_SEL 2': BT 2
+    '&bt BT_CLR': BT Clear
