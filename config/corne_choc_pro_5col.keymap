@@ -1,90 +1,47 @@
 /*
- * Michael's keymap: Keebart Corne Choc Pro BT, 5-column, ZMK v0.3.
- * Four layers to learn: BASE (Colemak-DH), NAV, SYM, NUM.
+ * Keebart Corne Choc Pro BT 5-column, ZMK v0.3. The layout uses 36 of
+ * the 40 positions; brackets mark the four ignored positions.
+ *      0  1  2  3  4 [5]   [6]  7  8  9 10 11
+ *     12 13 14 15 16 [17] [18] 19 20 21 22 23
+ *     24 25 26 27 28           29 30 31 32 33
+ *           34 35 36           37 38 39
  *
- * Hardware: 36 keys (5x3 per half + 3 thumbs per half), no inner/extra keys.
- * Keebart's 5-col firmware uses the 40-position `five_col_layout` /
- * `five_col_transform` (boards/arm/corne_choc_pro/corne_choc_pro.dtsi in
- * https://github.com/Keebart/zmk-config), so every layer still has 40 bindings;
- * the four unused inner positions (5, 6, 17, 18) are &none.
- *
- * Drop-in replacement for config/corne_choc_pro_5col.keymap in a fork of
- * Keebart/zmk-config (board: corne_choc_pro_5col_{left,right}).
- *
- * Firmware positions (row by row). Positions in [ ] have no switch:
- *
- *   row 1:   0  1  2  3  4  [ 5]    [ 6]  7  8  9 10 11
- *   row 2:  12 13 14 15 16  [17]    [18] 19 20 21 22 23
- *   row 3:  24 25 26 27 28              29 30 31 32 33
- *   thumbs:       34 35 36              37 38 39
- *
- * Bluetooth profiles: 0 = iPhone Duo, 1 = MacBook Pro (Parallax).
- * Shift only comes from the T / N home-row mods, the NAV layer, and Caps Word.
+ * BASE plus NAV/Space, SYM/Tab, and occasional FUN/Enter. No combos,
+ * sticky keys or mode macro. Left thumbs select NAV/SYM; right thumbs
+ * tap Shift, Backspace, Enter, with Enter also holding FUN. Mirrored
+ * home-row Ctrl/Alt/Cmd/Shift; plain on NAV left and SYM right.
+ * NAV follows SpaceFN positions; Ctrl/Alt turns arrows into H/J/K/L.
+ * SYM has shifted digits, home-row brackets and mirrored symbol pairs.
+ * FUN follows the number row and holds Bluetooth, boot, Studio and RGB.
+ * Legends: -- = no action; v = transparent; [ ] = ignored position; [v] = transparent there.
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/rgb.h>
 
-#define BASE   0   /* Colemak Mod-DH (matrix) */
-#define NAV    1   /* hold Space  : arrows, edit keys, Globe, media, Bluetooth */
-#define SYM    2   /* hold Enter  : mirrored symbols and brackets */
-#define NUM    3   /* hold Tab    : CAGS mods + F-keys (left), numpad (right) */
+#define BASE 0
+#define NAV 1
+#define SYM 2
+#define FUN 3
 
-/* Firmware positions, including the four unused inner keys (5, 6, 17, 18). */
 #define KEYS_L  0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28
 #define KEYS_R  6 7 8 9 10 11 18 19 20 21 22 23 29 30 31 32 33
 #define THUMBS  34 35 36 37 38 39
 
-/* ---- learning mode ------------------------------------------------------------------
- * Uncomment the next line for the first 1-2 weeks on Colemak-DH: A R S and E I O become
- * plain letters (no accidental Ctrl/Alt/Cmd). T and N stay Shift, since there is no
- * other Shift key. Cmd/Alt/Ctrl are still there by holding Space (NAV layer).
- * Comment it out again (and rebuild) when letters are automatic.                          */
-/* #define LEARNING_MODE */
-#ifdef LEARNING_MODE
-  #define HML(MOD, KEY) &kp KEY
-  #define HMR(MOD, KEY) &kp KEY
-#else
-  #define HML(MOD, KEY) &hml MOD KEY
-  #define HMR(MOD, KEY) &hmr MOD KEY
-#endif
-#define HMLS(MOD, KEY) &hml MOD KEY
-#define HMRS(MOD, KEY) &hmr MOD KEY
-
-/* ---- global behaviour tuning -------------------------------------------------------- */
-
-/* Layer-taps (Space/NAV, Enter/SYM, Tab/NUM). Tap-then-hold within quick-tap-ms
- * keeps Space auto-repeating. */
 &lt {
     flavor = "balanced";
     tapping-term-ms = <200>;
     quick-tap-ms = <175>;
 };
 
-/* Sticky Globe waits for the next key for up to 0.9 s. */
-&sk {
-    release-after-ms = <900>;
-    quick-release;
-};
-
 / {
+    chosen {
+        zmk,physical-layout = &five_col_layout;
+    };
+
     behaviors {
-        /*
-         * "Timeless" home-row mods after urob/zmk-config:
-         *   - balanced flavour: any other key pressed AND released while held => modifier
-         *   - require-prior-idle-ms: right after typing, a home-row key is always a letter
-         *   - positional: same-hand follow-up keys always resolve as taps (rolls are safe);
-         *     opposite-hand keys and thumbs may trigger the hold
-         *   - tapping-term only matters for same-hand chords, so it can be long
-         * Rule of thumb: use the modifier on the OPPOSITE hand to the key you press.
-         * Home-row mod order is CAGS (pinky to index): Ctrl, Alt, Cmd, Shift, mirrored on the
-         * right (O I E N). For Option-as-Meta in Moshi (Alt+F, Alt+B), hold right-hand I
-         * (Alt) and tap the left-hand letter, or hold left-hand R for right-hand letters.
-         * Shift note: with no thumb Shift, a capital typed within 150 ms of the previous
-         * letter can come out lowercase. If that happens, lower require-prior-idle-ms to
-         * ~110, or use Caps Word (B+J).
-         */
         hml: homerow_mods_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -108,188 +65,106 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
-    };
 
-    combos {
-        compatible = "zmk,combos";
-
-        /* Q + W: Tab (also the left middle thumb). */
-        combo_tab {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <0 1>;
-            bindings = <&kp TAB>;
-            layers = <BASE>;
+        nav_left: nav_left {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT>, <&kp H>;
+            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
         };
-
-        /* J + L: minus (flags, options, kebab-case). Also in SYM. */
-        combo_minus {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <7 8>;
-            bindings = <&kp MINUS>;
-            layers = <BASE>;
+        nav_down: nav_down {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOWN>, <&kp J>;
+            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
         };
-
-        /* Y + ;: apostrophe. Also in SYM. */
-        combo_sqt {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <10 11>;
-            bindings = <&kp SQT>;
-            layers = <BASE>;
+        nav_up: nav_up {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp UP>, <&kp K>;
+            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
         };
-
-        /* U + Y: underscore (snake_case). Also in SYM. */
-        combo_under {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <9 10>;
-            bindings = <&kp UNDER>;
-            layers = <BASE>;
+        nav_right: nav_right {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RIGHT>, <&kp L>;
+            mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
         };
-
-        /* Z + X: Ctrl+A, the prefix for herdr / WezTerm / rex (and Moshi on the phone). */
-        combo_ctrl_a {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <24 25>;
-            bindings = <&kp LC(A)>;
-            layers = <BASE>;
-        };
-
-        /* B + J (top-row inner-index keys, either side of the gap): Caps Word. */
-        combo_caps_word {
-            timeout-ms = <40>;
-            require-prior-idle-ms = <150>;
-            key-positions = <4 7>;
-            bindings = <&caps_word>;
-            layers = <BASE>;
-        };
-
-        /*
-         * Rare, hard-to-undo keys live in deliberate four-key chords instead of on a layer,
-         * so there is no system layer to learn and they cannot be hit by accident.
-         *   left  hand, whole bottom row (Z X C V)  : bootloader (flash firmware)
-         *   right hand, whole bottom row (K H , .)  : Bluetooth clear (forget the current profile)
-         * &bootloader always acts on the left (central) half; for the right half, double-press
-         * its reset button.
-         */
-        combo_bootloader {
-            timeout-ms = <80>;
-            require-prior-idle-ms = <150>;
-            key-positions = <24 25 26 27>;
-            bindings = <&bootloader>;
-            layers = <BASE>;
-        };
-
-        combo_bt_clear {
-            timeout-ms = <80>;
-            require-prior-idle-ms = <150>;
-            key-positions = <29 30 31 32>;
-            bindings = <&bt BT_CLR>;
-            layers = <BASE>;
-        };
-    };
-
-    chosen {
-        zmk,physical-layout = &five_col_layout;
     };
 
     keymap {
         compatible = "zmk,keymap";
 
-        /*
-         * BASE: Colemak-DH, thumbs mirrored as Esc/Del, Tab/Backspace, Space/Enter.
-         *   left thumbs : Esc | Tab (hold NUM) | Space (hold NAV)
-         *   right thumbs: Enter (hold SYM) | Backspace | Delete
-         */
-        default_layer {
-            display-name = "COLEMAK-DH";
-            //  | Q    | W    | F    | P    | B    | xxx  | xxx  | J    | L    | U    | Y    | ;    |
-            //  | A CTL| R ALT| S GUI| T SHF| G    | xxx  | xxx  | M    | N SHF| E GUI| I ALT| O CTL|
-            //  | Z    | X    | C    | D    | V    |             | K    | H    | ,    | .    | /    |
-            //                  | ESC  | TAB/NUM | SPC/NAV |   | RET/SYM | BSPC | DEL |
-            //  Combos: Q+W Tab, J+L -, Y+; ', U+Y _, Z+X Ctrl+A, B+J Caps Word,
-            //          Z+X+C+V bootloader, K+H+,+. BT clear
+        base_layer {
+            display-name = "BASE";
+            //     Q          W          F          P          B         [ ]          [ ]         J          L          U          Y          ;
+            //   A/Ctrl     R/Alt      S/Cmd     T/Shift       G         [ ]          [ ]         M       N/Shift     E/Cmd      I/Alt      O/Ctrl
+            //     Z          X          C          D          V                                  K          H          ,          .          /
+            //                          Esc     Space/NAV   Tab/SYM                             Shift    Backspace  Enter/FUN
             bindings = <
-                &kp Q        &kp W        &kp F        &kp P         &kp B     &none      &none      &kp J     &kp L         &kp U         &kp Y         &kp SEMI
-                HML(LCTRL,A) HML(LALT,R)  HML(LGUI,S)  HMLS(LSHFT,T)  &kp G     &none      &none      &kp M     HMRS(RSHFT,N) HMR(RGUI,E)   HMR(RALT,I)   HMR(RCTRL,O)
-                &kp Z        &kp X        &kp C        &kp D         &kp V                           &kp K     &kp H         &kp COMMA     &kp DOT       &kp FSLH
-                                                       &kp ESC       &lt NUM TAB  &lt NAV SPACE      &lt SYM RET  &kp BSPC     &kp DEL
+                     &kp Q            &kp W            &kp F            &kp P            &kp B             &none              &none             &kp J            &kp L            &kp U            &kp Y           &kp SEMI
+                  &hml LCTRL A     &hml LALT R      &hml LGUI S      &hml LSHFT T        &kp G             &none              &none             &kp M         &hmr RSHFT N     &hmr RGUI E      &hmr RALT I      &hmr RCTRL O
+                     &kp Z            &kp X            &kp C            &kp D            &kp V                                                &kp K            &kp H          &kp COMMA         &kp DOT          &kp FSLH
+                                                      &kp ESC       &lt NAV SPACE     &lt SYM TAB                                           &kp RSHFT         &kp BSPC       &lt FUN RET
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
 
-        /*
-         * NAV (hold Space): left hand = held mods + edit keys, right hand = arrows in Vim
-         * order on N E I O (Left Down Up Right), with the same order above (Home PgDn PgUp
-         * End) and below (line start, word back, word forward, line end).
-         * Space + R/S/T + arrow = Alt / Cmd / Shift + arrow (A = Ctrl).
-         */
         nav_layer {
             display-name = "NAV";
-            //  | UNDO | CUT  | COPY | PASTE| REDO | xxx  | xxx  | BT 0 | HOME | PGDN | PGUP | END  |
-            //  | CTRL | ALT  | CMD  | SHIFT|GLOBE*| xxx  | xxx  |      | LEFT | DOWN |  UP  | RIGHT|
-            //  | MUTE | VOL- | VOL+ | PLAY | NEXT |             | BT 1 | BOL  | W<-  | W->  | EOL  |
-            //                  |      |      |  --- |       |      |      |      |
-            //  *sticky. BOL/EOL = Cmd+Left/Right, W<-/W-> = Option+Left/Right.
+            //     --         --         --         --         --        [ ]          [ ]        Home       PgDn       PgUp       End         --
+            //    Ctrl       Alt        Cmd       Shift        --        [ ]          [ ]       Left/H     Down/J      Up/K     Right/L       --
+            //    Mute       Vol-       Vol+    Play/Pause    Next                             Alt+Left      --         --     Alt+Right      --
+            //                           v          v          v                                  v        Delete       v
             bindings = <
-                &kp LG(Z)  &kp LG(X)  &kp LG(C)   &kp LG(V)    &kp LG(LS(Z)) &none   &none   &bt BT_SEL 0 &kp HOME     &kp PG_DN    &kp PG_UP     &kp END
-                &kp LCTRL  &kp LALT   &kp LGUI    &kp LSHFT    &sk GLOBE     &none   &none   &none        &kp LEFT     &kp DOWN     &kp UP        &kp RIGHT
-                &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp C_PP  &kp C_NEXT                    &bt BT_SEL 1 &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
-                                                  &trans       &trans        &trans          &trans       &trans       &trans
+                     &none            &none            &none            &none            &none             &none              &none            &kp HOME        &kp PG_DN        &kp PG_UP         &kp END           &none
+                   &kp LCTRL         &kp LALT         &kp LGUI        &kp LSHFT          &none             &none              &none           &nav_left        &nav_down         &nav_up         &nav_right         &none
+                   &kp C_MUTE      &kp C_VOL_DN     &kp C_VOL_UP       &kp C_PP        &kp C_NEXT                                          &kp LA(LEFT)        &none            &none        &kp LA(RIGHT)        &none
+                                                       &trans           &trans           &trans                                               &trans          &kp DEL           &trans
             >;
         };
 
-        /*
-         * SYM (hold Enter): mirrored. Left hand = opening / first of a pair, right hand = the
-         * matching closing / second, in the mirror-image key. Each finger owns one bracket pair
-         * on the home row: index ( ), middle [ ], ring { }, pinky < >.
-         */
         sym_layer {
             display-name = "SYM";
-            //  |  |   |  /   |  -   |  =   |  `   | xxx  | xxx  |  ~   |  +   |  _   |  \   |  &   |
-            //  |  <   |  {   |  [   |  (   |  "   | xxx  | xxx  |  '   |  )   |  ]   |  }   |  >   |
-            //  |  *   |  ^   |  @   |  !   |  :   |             |  ;   |  ?   |  #   |  $   |  %   |
-            //                  |      |      |  --- |       | ---  |      |      |
+            //     1          2          3          4          5         [ ]          [ ]         6          7          8          9          0
+            //     {          }          (          )          [         [ ]          [ ]         ]        Shift       Cmd        Alt        Ctrl
+            //     `          =          '          -          \                                  |          _          "          +          ~
+            //                           v          v          v                                  v          v          v
             bindings = <
-                &kp PIPE   &kp FSLH   &kp MINUS   &kp EQUAL    &kp GRAVE  &none  &none  &kp TILDE  &kp PLUS     &kp UNDER    &kp BSLH    &kp AMPS
-                &kp LT     &kp LBRC   &kp LBKT    &kp LPAR      &kp DQT    &none  &none  &kp SQT    &kp RPAR     &kp RBKT     &kp RBRC    &kp GT
-                &kp ASTRK  &kp CARET  &kp AT      &kp EXCL      &kp COLON                &kp SEMI   &kp QMARK    &kp HASH     &kp DLLR    &kp PRCNT
-                                                  &trans        &trans     &trans        &trans     &trans       &trans
+                     &kp N1           &kp N2           &kp N3           &kp N4           &kp N5            &none              &none             &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
+                    &kp LBRC         &kp RBRC         &kp LPAR         &kp RPAR         &kp LBKT           &none              &none            &kp RBKT        &kp RSHFT         &kp RGUI         &kp RALT        &kp RCTRL
+                   &kp GRAVE        &kp EQUAL         &kp SQT         &kp MINUS         &kp BSLH                                             &kp PIPE        &kp UNDER         &kp DQT          &kp PLUS        &kp TILDE
+                                                       &trans           &trans           &trans                                               &trans           &trans           &trans
             >;
         };
 
-        /*
-         * NUM (hold Tab): left home row is the same CAGS mods as NAV (A Ctrl, R Alt, S Cmd,
-         * T Shift), so opposite-hand chords with the numpad just work:
-         *   Tab + A + 1..5       = Ctrl+1..5      (switch macOS space)
-         *   Tab + R + T + 1..5   = Shift+Alt+1..5 (yabai: send window to space)
-         * F-keys: top F1-F5, bottom F6-F10, F11 on G, F12 on O (see README for why).
-         * Right hand numpad is unchanged (7 8 9 / 4 5 6 / 1 2 3, 0 to the left, . at the end).
-         * Studio unlock and BT_DISC 0 stay on the right inner column.
-         */
-        num_layer {
-            display-name = "NUM";
-            //  | F1   | F2   | F3   | F4   | F5   | xxx  | xxx  |Studio|  7   |  8   |  9   |      |
-            //  | CTRL | ALT  | CMD  | SHIFT| F11  | xxx  | xxx  |Disc 0|  4   |  5   |  6   | F12  |
-            //  | F6   | F7   | F8   | F9   | F10  |             |  0   |  1   |  2   |  3   |  .   |
-            //                  |      | ---  |      |       |      |      |      |
+        fun_layer {
+            display-name = "FUN";
+            //     F1         F2         F3         F4         F5        [ ]          [ ]         F6         F7         F8         F9        F10
+            //    F11        F12         --         --         --        [ ]          [ ]         --        BT 0       BT 1       BT 2        --
+            // Boot left    Unlock   RGB toggle     --         --                                 --         --         --      BT clear  Boot right
+            //                           v          v          v                                  v          v          v
             bindings = <
-                &kp F1     &kp F2     &kp F3      &kp F4       &kp F5     &none  &none  &studio_unlock  &kp N7    &kp N8     &kp N9      &none
-                &kp LCTRL  &kp LALT   &kp LGUI    &kp LSHFT    &kp F11    &none  &none  &bt BT_DISC 0   &kp N4    &kp N5     &kp N6      &kp F12
-                &kp F6     &kp F7     &kp F8      &kp F9       &kp F10                  &kp N0          &kp N1    &kp N2     &kp N3      &kp DOT
-                                                  &trans       &trans     &trans        &trans          &trans    &trans
+                     &kp F1           &kp F2           &kp F3           &kp F4           &kp F5            &none              &none             &kp F6           &kp F7           &kp F8           &kp F9          &kp F10
+                    &kp F11          &kp F12           &none            &none            &none             &none              &none             &none         &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2        &none
+                  &bootloader     &studio_unlock  &rgb_ug RGB_TOG       &none            &none                                                &none            &none            &none          &bt BT_CLR      &bootloader
+                                                       &trans           &trans           &trans                                               &trans           &trans           &trans
             >;
         };
 
-        /* Spare layers for ZMK Studio only; nothing to learn here. */
         extra_layer_1 {
             display-name = "EXTRA 1";
+            //     v          v          v          v          v         [v]          [v]         v          v          v          v          v
+            //     v          v          v          v          v         [v]          [v]         v          v          v          v          v
+            //     v          v          v          v          v                                  v          v          v          v          v
+            //                           v          v          v                                  v          v          v
             bindings = <
-                &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans
                               &trans &trans &trans               &trans &trans &trans
             >;
@@ -297,9 +172,13 @@
 
         extra_layer_2 {
             display-name = "EXTRA 2";
+            //     v          v          v          v          v         [v]          [v]         v          v          v          v          v
+            //     v          v          v          v          v         [v]          [v]         v          v          v          v          v
+            //     v          v          v          v          v                                  v          v          v          v          v
+            //                           v          v          v                                  v          v          v
             bindings = <
-                &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans
                               &trans &trans &trans               &trans &trans &trans
             >;

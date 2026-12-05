@@ -11,6 +11,12 @@ Actions firmware builds.
 - Online keymap editor: [ZMK Keymap Editor](https://nickcoutsos.github.io/keymap-editor/)
 - Runtime editor: [ZMK Studio](https://zmk.studio/)
 
+## This fork
+
+The Corne 5-column target uses a [personal Colemak-DH keymap](config/corne_choc_pro_5col.keymap)
+documented in [keymap-docs/README.md](keymap-docs/README.md). The sections below
+describe Keebart's stock keymaps.
+
 ## Supported keyboards
 
 | Keyboard | Layout | Board targets | Bluetooth name |
@@ -38,52 +44,12 @@ unambiguous source keymap and geometry for each keyboard variant.
 Select matching firmware for both halves. Do not mix a regular target with an
 `_5col` target.
 
-## Default 5-column keymaps
-
-Corne and Piantor 5-column firmware are separate. The Corne 5-column target in
-this fork is a Colemak-DH layout. The Piantor 5-column target keeps Keebart's
-compact QWERTY keymap.
-
-### Corne Choc Pro BT 5-col (Colemak-DH)
-
-The Corne has 36 keys: 3×5 plus 3 thumbs per side, and no inner keys. The
-firmware still uses Keebart's 40-position `five_col_layout`. Positions 5, 6,
-17, and 18 are `&none`.
-
-| Layer | How to reach it | Main contents |
-| --- | --- | --- |
-| `COLEMAK-DH` | always on | Colemak-DH letters and CAGS home-row mods |
-| `NAV` | hold Space | Editing keys, held mods, Globe, media, arrows, Bluetooth profiles |
-| `SYM` | hold Enter | Mirrored symbols and brackets |
-| `NUM` | hold Tab | CAGS mods, F-keys, numpad, Studio unlock |
-
-Home-row holds, pinky to index, are Ctrl, Alt, Cmd, Shift on the left
-(A R S T) and the mirror on the right (O I E N, so N is Shift). Two empty
-`EXTRA` layers are included for ZMK Studio. RGB underglow is off at boot.
-
-Studio unlock is the top key of the right inner column on `NUM`. The
-bootloader combo is Z+X+C+V on the base layer, and it resets the left half.
-The right half still uses its physical reset button.
-
-Layout notes, diagrams, and optional host-side bindings:
-
-- [keymap-docs/README.md](keymap-docs/README.md)
-- [keymap-docs/nix-config-suggestions.md](keymap-docs/nix-config-suggestions.md)
-- [diagrams/](diagrams/)
-
-Source files:
-
-- `config/corne_choc_pro_5col.keymap`
-- `config/corne_choc_pro_5col.conf`
-
-The matching board default is `boards/arm/corne_choc_pro_5col/corne_choc_pro_5col.keymap`.
-
-### Piantor Pro BT 5-col
+## Default 5-column keymap
 
 The compact keymap uses home-row modifiers and thumb keys that tap common keys
 or hold dedicated layers.
 
-#### Home-row modifiers
+### Home-row modifiers
 
 Tap a home-row key to type its letter. Hold it to use its modifier.
 
@@ -97,7 +63,7 @@ Tap a home-row key to type its letter. Hold it to use its modifier.
 The mod-taps use a 200 ms tapping term and ZMK's `tap-preferred` flavor to avoid
 turning ordinary same-hand typing rolls into modifiers.
 
-#### Thumb keys
+### Thumb keys
 
 | Tap | Hold |
 | --- | --- |
@@ -108,7 +74,7 @@ turning ordinary same-hand typing rolls into modifiers.
 | `Backspace` | Number layer |
 | `Delete` | Adjust layer |
 
-#### Layers
+### Layers
 
 | Layer | Main contents |
 | --- | --- |
@@ -120,11 +86,15 @@ turning ordinary same-hand typing rolls into modifiers.
 | `FUN` | F1-F12, Print Screen, Scroll Lock, Pause, and modifiers |
 | `ADJUST` | Bluetooth profiles, RGB controls, reset, bootloader, and Studio unlock |
 
-To unlock ZMK Studio on the Piantor 5-column build, hold the `Delete` thumb key
-and press `C`. Reset and bootloader are on `Z` and `X` on the same layer.
+To unlock ZMK Studio on a 5-column build, hold the `Delete` thumb key and press
+`C`. Reset and bootloader are on `Z` and `X` on the same layer.
 
-The source file is `config/piantor_pro_bt_5col.keymap`. The matching
-board-default copy is under `boards/arm/piantor_pro_bt_5col/`.
+The source files are:
+
+- `config/corne_choc_pro_5col.keymap`
+- `config/piantor_pro_bt_5col.keymap`
+
+Matching board-default copies are kept under `boards/arm/*_5col/`.
 
 ## Miryoku firmware
 
@@ -192,9 +162,8 @@ and the right half is the peripheral side.
 4. Reconnect the keyboard and pair it with the host if necessary.
 
 Enter the bootloader by double-pressing the physical reset button, or use the
-bootloader key in the active keymap. On the Corne 5-column Colemak-DH keymap,
-press Z+X+C+V together (left half). On the Piantor 5-column keymap, hold
-`Delete` and press `X`.
+bootloader key in the active keymap. On the 5-column keymap, hold `Delete` and
+press `X`.
 
 ### Resetting saved settings
 
@@ -246,10 +215,8 @@ the matching `config/*.conf` file.
 
 ## RGB controls
 
-RGB underglow is enabled with a conservative maximum brightness. The Corne
-5-column config leaves underglow off at boot and does not put RGB keys on the
-Colemak-DH keymap. On the Piantor 5-column keymap, hold `Esc` for the Media
-layer:
+RGB underglow is enabled with a conservative maximum brightness. On the
+5-column keymap, hold `Esc` for the Media layer:
 
 - `Q`: hue down (`RGB_HUD`)
 - `W`: hue up (`RGB_HUI`)

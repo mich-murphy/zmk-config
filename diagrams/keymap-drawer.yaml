@@ -1,244 +1,57 @@
-# keymap-drawer 0.23 config for Michael's 36-key Corne (Colemak-DH).
-# Used by generate.sh / generate.py. Does not change the ZMK keymap.
-
 parse_config:
-  preprocess: true
-  sticky_label: sticky
-  toggle_label: toggle
-  trans_legend:
-    t: ▽
-    type: trans
-  modifier_fn_map:
-    left_ctrl: ⌃
-    right_ctrl: ⌃
-    left_shift: ⇧
-    right_shift: ⇧
-    left_alt: ⌥
-    right_alt: ⌥
-    left_gui: ⌘
-    right_gui: ⌘
-    keycode_combiner: "{mods}{key}"
-    mod_combiner: "{mod_1}{mod_2}"
-    special_combinations: {}
-  raw_binding_map:
-    "&ss LSHFT LSHFT":
-      t: "⇧ sticky"
-      h: "⇧"
-    "&caps_word": Caps Word
-    "&sys_reset": Reset
-    "&bootloader": Boot
-    "&studio_unlock": Studio
-    "&bt BT_SEL 0":
-      t: "BT 0"
-      h: iPhone
-    "&bt BT_SEL 1":
-      t: "BT 1"
-      h: Mac
-    "&bt BT_SEL 2":
-      t: "BT 2"
-    "&bt BT_SEL 3":
-      t: "BT 3"
-    "&bt BT_SEL 4":
-      t: "BT 4"
-    "&bt BT_CLR": BT clr
-    "&bt BT_DISC 0":
-      t: "Disc 0"
-      h: iPhone
-    "&bt BT_DISC 1":
-      t: "Disc 1"
-      h: Mac
-    "&out OUT_TOG": USB/BLE
-    "&rgb_ug RGB_TOG": RGB
-    "&rgb_ug RGB_BRD": RGB−
-    "&rgb_ug RGB_BRI": RGB+
-    "&rgb_ug RGB_EFF": Effect
-    "&tog QWERTY":
-      t: QWERTY
-      h: toggle
   zmk_keycode_map:
-    # letters and punctuation (defaults, plus a few extras)
-    EXCLAMATION: "!"
-    EXCL: "!"
-    AT_SIGN: "@"
-    AT: "@"
-    HASH: "#"
-    POUND: "#"
-    DOLLAR: $
-    DLLR: $
-    PERCENT: "%"
-    PRCNT: "%"
-    CARET: ^
-    AMPERSAND: "&"
-    AMPS: "&"
-    ASTERISK: "*"
-    ASTRK: "*"
-    STAR: "*"
-    LEFT_PARENTHESIS: "("
-    LPAR: "("
-    RIGHT_PARENTHESIS: ")"
-    RPAR: ")"
-    EQUAL: "="
-    PLUS: "+"
-    MINUS: "-"
-    UNDERSCORE: _
-    UNDER: _
-    SLASH: /
-    FSLH: /
-    QUESTION: "?"
-    QMARK: "?"
-    BACKSLASH: \
-    BSLH: \
-    PIPE: "|"
-    SEMICOLON: ";"
-    SEMI: ";"
-    COLON: ":"
-    SINGLE_QUOTE: "'"
-    SQT: "'"
-    APOSTROPHE: "'"
-    APOS: "'"
-    DOUBLE_QUOTES: '"'
-    DQT: '"'
-    COMMA: ","
-    LESS_THAN: "<"
-    LT: "<"
-    PERIOD: .
-    DOT: .
-    GREATER_THAN: ">"
-    GT: ">"
-    LEFT_BRACKET: "["
-    LBKT: "["
-    LEFT_BRACE: "{"
-    LBRC: "{"
-    RIGHT_BRACKET: "]"
-    RBKT: "]"
-    RIGHT_BRACE: "}"
-    RBRC: "}"
-    GRAVE: "`"
-    TILDE: "~"
-    # modifiers as tap-only keys (NAV / NUM / SYM)
-    LGUI: ⌘
-    RGUI: ⌘
-    LCMD: ⌘
-    RCMD: ⌘
-    LEFT_GUI: ⌘
-    RIGHT_GUI: ⌘
-    LALT: ⌥
-    RALT: ⌥
-    LEFT_ALT: ⌥
-    RIGHT_ALT: ⌥
-    LCTRL: ⌃
-    RCTRL: ⌃
-    LSHFT: ⇧
-    RSHFT: ⇧
-    LEFT_SHIFT: ⇧
-    RIGHT_SHIFT: ⇧
-    LEFT_CONTROL: ⌃
-    RIGHT_CONTROL: ⌃
-    # navigation
     LEFT: ←
     DOWN: ↓
     UP: ↑
     RIGHT: →
+    LCTRL: Ctrl
+    RCTRL: Ctrl
+    LALT: Alt
+    RALT: Alt
+    LGUI: Cmd
+    RGUI: Cmd
+    LSHFT: Shift
+    RSHFT: Shift
+    ESC: Esc
+    SPACE: Space
+    TAB: Tab
+    RET: Enter
+    BSPC: Bksp
+    DEL: Del
     HOME: Home
     END: End
-    PG_UP: PgUp
     PG_DN: PgDn
-    TAB: Tab
-    ESC: Esc
-    ESCAPE: Esc
-    SPACE: Space
-    RET: Enter
-    RETURN: Enter
-    ENTER: Enter
-    BSPC: ⌫
-    BKSP: ⌫
-    BACKSPACE: ⌫
-    DEL: ⌦
-    DELETE: ⌦
-    # system / media
-    GLOBE: Globe
-    C_AC_NEXT_KEYBOARD_LAYOUT_SELECT: Globe
-    C_PWR: Lock
-    K_PWR: Lock
-    PWR: Lock
-    C_PP: Play
+    PG_UP: PgUp
     C_MUTE: Mute
-    C_PREV: Prev
-    C_NEXT: Next
     C_VOL_DN: Vol−
     C_VOL_UP: Vol+
-    C_BRI_DN: Bri−
-    C_BRI_UP: Bri+
-    C_BRIGHTNESS_DEC: Bri−
-    C_BRIGHTNESS_INC: Bri+
-    K_APP: App
-    K_APPLICATION: App
-    PSCRN: PrtSc
-    PRINTSCREEN: PrtSc
-    SLCK: ScrLk
-    SCROLLLOCK: ScrLk
-    PAUSE_BREAK: Pause
-  zmk_combos:
-    combo_caps_word:
-      align: top
-      offset: 0.15
-    combo_ctrl_a:
-      align: bottom
-    combo_tab:
-      align: top
-    combo_minus:
-      align: top
-    combo_sqt:
-      align: top
-    combo_under:
-      align: bottom
-    combo_bootloader:
-      draw_separate: true
-    combo_bt_clear:
-      draw_separate: true
-
-draw_config:
-  key_w: 72.0
-  key_h: 64.0
-  split_gap: 36.0
-  combo_w: 32.0
-  combo_h: 28.0
-  n_columns: 1
-  inner_pad_w: 3.0
-  inner_pad_h: 3.0
-  outer_pad_w: 36.0
-  outer_pad_h: 72.0
-  line_spacing: 1.15
-  append_colon_to_layer_header: false
-  shrink_wide_legends: 8
-  style_layer_activators: true
-  footer_text: "Keebart Corne Choc Pro BT · 36 keys · Colemak-DH"
-  svg_extra_style: |
-    svg.keymap {
-      font-family: "DejaVu Sans Mono", "DejaVu Sans", sans-serif;
-      font-size: 16px;
-      background-color: #ffffff;
-    }
-    text.label {
-      font-size: 22px;
-      font-weight: bold;
-      fill: #111111;
-      stroke: none;
-    }
-    text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
-      font-size: 14px;
-    }
-    text.footer {
-      font-size: 12px;
-      fill: #57606a;
-      stroke: none;
-    }
-    rect.key {
-      fill: #ffffff;
-    }
-    rect.held, rect.combo.held {
-      fill: #ffd6d6;
-    }
-    rect.combo {
-      fill: #d6e8ff;
-    }
+    C_PP: Play/Pause
+    C_NEXT: Next
+    SEMI: ';'
+    COMMA: ','
+    DOT: '.'
+    FSLH: '/'
+    LBRC: '{'
+    RBRC: '}'
+    LPAR: '('
+    RPAR: ')'
+    LBKT: '['
+    RBKT: ']'
+    GRAVE: '`'
+    EQUAL: '='
+    SQT: "'"
+    MINUS: '-'
+    BSLH: '\'
+    PIPE: '|'
+    UNDER: '_'
+    DQT: '"'
+    PLUS: '+'
+    TILDE: '~'
+  raw_binding_map:
+    '&bootloader': Boot
+    '&studio_unlock': Unlock
+    '&rgb_ug RGB_TOG': RGB Toggle
+    '&bt BT_SEL 0': BT 0
+    '&bt BT_SEL 1': BT 1
+    '&bt BT_SEL 2': BT 2
+    '&bt BT_CLR': BT Clear
