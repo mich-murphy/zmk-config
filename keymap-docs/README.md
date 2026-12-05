@@ -113,8 +113,6 @@ Karabiner needs no change. Its `config/karabiner/karabiner.json` SpaceFN rule lo
 - Hold-tap timings.
 - Thumb comfort.
 - iPhone behaviour.
-- What sits at positions 5, 6, 17, and 18 on this unit.
-- Whether `shield: sharp_mip` in `build.yaml` matches this unit.
 
 ## Build and flash
 
